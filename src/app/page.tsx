@@ -1,69 +1,131 @@
-import Image from "next/image";
+import Link from "next/link";
+import { readFileSync } from "fs";
+import path from "path";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+
+function getSiteData() {
+  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "site.json"), "utf-8"));
+}
+function getBulletins() {
+  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "bulletins.json"), "utf-8"));
+}
+function getReflections() {
+  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "reflections.json"), "utf-8"));
+}
 
 export default function Home() {
+  const site = getSiteData();
+  const { bulletins } = getBulletins();
+  const { posts } = getReflections();
+  const latestBulletin = bulletins[0];
+  const latestPosts = posts.slice(0, 2);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div>
+      {/* Hero */}
+      <section className="flex items-center justify-center min-h-[75vh]">
+        <div className="text-center px-6">
+          <svg viewBox="0 0 120 180" className="h-28 w-auto mx-auto mb-10 opacity-80" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#a1a1aa" strokeWidth="4" strokeLinecap="round">
+              <line x1="60" y1="175" x2="60" y2="65" />
+              <line x1="60" y1="65" x2="35" y2="15" />
+              <line x1="60" y1="65" x2="85" y2="10" />
+              <line x1="45" y1="35" x2="20" y2="10" />
+              <line x1="60" y1="95" x2="30" y2="65" />
+              <line x1="30" y1="65" x2="15" y2="45" />
+              <line x1="75" y1="40" x2="100" y2="20" />
+              <line x1="60" y1="105" x2="90" y2="75" />
+              <line x1="90" y1="75" x2="105" y2="55" />
+              <ellipse cx="32" cy="70" rx="3.5" ry="6" fill="#a1a1aa" stroke="none" transform="rotate(-20 32 70)" />
+            </g>
+          </svg>
+          <h1 className="font-serif text-5xl md:text-6xl font-light tracking-wider">
+            나목교회
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          <div className="mt-10 flex gap-3 justify-center">
+            <Link href="/about" className={buttonVariants({ variant: "outline", size: "lg" })}>
+              교회 소개
+            </Link>
+            <Link href="/gatherings" className={buttonVariants({ size: "lg" })}>
+              예배 안내
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <Separator />
+
+      {/* Worship Times */}
+      <section className="py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-serif text-2xl font-light text-center mb-12 tracking-wide">
+            예배 안내
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {site.gatherings.slice(0, 3).map((g: { name: string; time: string; description: string }, i: number) => (
+              <Card key={i} className="text-center">
+                <CardContent className="pt-8 pb-8">
+                  <h3 className="font-serif text-lg mb-2">{g.name}</h3>
+                  <p className="text-sm font-medium mb-2">{g.time}</p>
+                  <p className="text-sm text-muted-foreground">{g.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Latest Reflections */}
+      {latestPosts.length > 0 && (
+        <section className="py-20 px-6 bg-muted/30">
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center justify-between mb-12">
+              <h2 className="font-serif text-2xl font-light tracking-wide">
+                성찰과 말씀
+              </h2>
+              <Link href="/reflections" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                더 보기 &rarr;
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {latestPosts.map((post: { id: string; title: string; date: string; content: string; category: string }) => (
+                <Card key={post.id} className="hover:shadow-md transition-shadow">
+                  <Link href={`/reflections/${post.id}`}>
+                    <CardContent className="pt-6 pb-6">
+                      <Badge variant="secondary" className="mb-3 text-xs font-normal">{post.category}</Badge>
+                      <h3 className="font-serif text-xl mb-3">{post.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                        {post.content.split("\n")[0]}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-4">{post.date}</p>
+                    </CardContent>
+                  </Link>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Latest Bulletin */}
+      {latestBulletin && (
+        <section className="py-20 px-6">
+          <div className="max-w-5xl mx-auto text-center">
+            <h2 className="font-serif text-2xl font-light tracking-wide mb-4">
+              이번 주 주보
+            </h2>
+            <p className="text-muted-foreground mb-8 text-sm">
+              {latestBulletin.date} | {latestBulletin.title}
+            </p>
+            <Link href="/bulletin" className={buttonVariants({ variant: "outline", size: "lg" })}>
+              주보 보기
+            </Link>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
