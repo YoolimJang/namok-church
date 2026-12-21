@@ -25,19 +25,15 @@ export default function AboutPage() {
       )}
 
       {about.values.length > 0 && (
-        <>
-          <Separator className="mb-12" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {about.values.map((v: { title: string; description: string }, i: number) => (
-              <Card key={i}>
-                <CardContent className="pt-6">
-                  <h3 className="font-medium text-sm mb-2">{v.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{v.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </>
+        <div className="space-y-10">
+          {about.values.map((v: { title: string; description: string }, i: number) => (
+            <div key={i}>
+              <h3 className="font-serif text-lg mb-3">{v.title}</h3>
+              <p className="text-[15px] text-muted-foreground leading-[1.9]">{v.description}</p>
+              {i < about.values.length - 1 && <Separator className="mt-10" />}
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

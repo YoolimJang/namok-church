@@ -45,6 +45,11 @@ export default function Home() {
           <h1 className="font-serif text-5xl md:text-6xl font-light tracking-wider">
             나목교회
           </h1>
+          {site.namokMeaning && (
+            <p className="mt-5 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+              {site.namokMeaning}
+            </p>
+          )}
           <div className="mt-10 flex gap-3 justify-center">
             <Link href="/about" className={buttonVariants({ variant: "outline", size: "lg" })}>
               교회 소개
