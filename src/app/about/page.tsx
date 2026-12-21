@@ -1,11 +1,5 @@
-import { readFileSync } from "fs";
-import path from "path";
-import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-
-function getSiteData() {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "site.json"), "utf-8"));
-}
+import { getSiteData } from "@/lib/data";
 
 export const metadata = { title: "지향 | 나목교회" };
 

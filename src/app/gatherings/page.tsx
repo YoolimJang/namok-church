@@ -1,10 +1,5 @@
-import { readFileSync } from "fs";
-import path from "path";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-function getSiteData() {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "site.json"), "utf-8"));
-}
+import { getSiteData } from "@/lib/data";
 
 export const metadata = { title: "모임안내 | 나목교회" };
 
