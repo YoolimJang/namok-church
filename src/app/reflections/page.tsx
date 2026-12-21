@@ -1,17 +1,12 @@
 import Link from "next/link";
-import { readFileSync } from "fs";
-import path from "path";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-
-function getReflections() {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "reflections.json"), "utf-8"));
-}
+import { getReflections } from "@/lib/data";
 
 export const metadata = { title: "성찰과 말씀 | 나목교회" };
 
-export default function ReflectionsPage() {
-  const { posts } = getReflections();
+export default async function ReflectionsPage() {
+  const { posts } = await getReflections();
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">

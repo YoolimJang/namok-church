@@ -1,25 +1,14 @@
 import Link from "next/link";
-import { readFileSync } from "fs";
-import path from "path";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { getSiteData, getBulletins, getReflections } from "@/lib/data";
 
-function getSiteData() {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "site.json"), "utf-8"));
-}
-function getBulletins() {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "bulletins.json"), "utf-8"));
-}
-function getReflections() {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "reflections.json"), "utf-8"));
-}
-
-export default function Home() {
+export default async function Home() {
   const site = getSiteData();
-  const { bulletins } = getBulletins();
-  const { posts } = getReflections();
+  const { bulletins } = await getBulletins();
+  const { posts } = await getReflections();
   const latestBulletin = bulletins[0];
   const latestPosts = posts.slice(0, 2);
 

@@ -1,16 +1,11 @@
-import { readFileSync } from "fs";
-import path from "path";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-
-function getBulletins() {
-  return JSON.parse(readFileSync(path.join(process.cwd(), "content", "bulletins.json"), "utf-8"));
-}
+import { getBulletins } from "@/lib/data";
 
 export const metadata = { title: "주보 | 나목교회" };
 
-export default function BulletinPage() {
-  const { bulletins } = getBulletins();
+export default async function BulletinPage() {
+  const { bulletins } = await getBulletins();
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-16">

@@ -1,17 +1,12 @@
 import Link from "next/link";
-import { readFileSync } from "fs";
-import fspath from "path";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { getReflections } from "@/lib/data";
 
-function getReflections() {
-  return JSON.parse(readFileSync(fspath.join(process.cwd(), "content", "reflections.json"), "utf-8"));
-}
-
-export function generateStaticParams() {
-  const { posts } = getReflections();
+export async function generateStaticParams() {
+  const { posts } = await getReflections();
   if (posts.length === 0) return [{ id: "_placeholder" }];
   return posts.map((p: { id: string }) => ({ id: p.id }));
 }
@@ -22,7 +17,7 @@ export default async function ReflectionDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { posts } = getReflections();
+  const { posts } = await getReflections();
   const post = posts.find((p: { id: string }) => p.id === id);
 
   if (!post) notFound();
