@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { getSiteData, getBulletins, getReflections } from "@/lib/data";
 
@@ -85,16 +84,15 @@ export default async function Home() {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {latestPosts.map((post: { id: string; title: string; date: string; content: string; category: string }) => (
+              {latestPosts.map((post: { id: string; title: string; date: string; content: string }) => (
                 <Card key={post.id} className="hover:shadow-md transition-shadow">
                   <Link href={`/reflections/${post.id}`}>
                     <CardContent className="pt-6 pb-6">
-                      <Badge variant="secondary" className="mb-3 text-xs font-normal">{post.category}</Badge>
-                      <h3 className="font-serif text-xl mb-3">{post.title}</h3>
+                      <span className="text-xs text-muted-foreground">{post.date}</span>
+                      <h3 className="font-serif text-xl mb-3 mt-1">{post.title}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
                         {post.content.split("\n")[0]}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-4">{post.date}</p>
                     </CardContent>
                   </Link>
                 </Card>

@@ -21,10 +21,6 @@ function dateValue(prop: any): string {
   return prop?.date?.start ?? "";
 }
 
-function selectValue(prop: any): string {
-  return prop?.select?.name ?? "";
-}
-
 async function getPageContent(pageId: string): Promise<string> {
   const blocks = await notion.blocks.children.list({ block_id: pageId, page_size: 100 });
   const lines: string[] = [];
@@ -41,8 +37,8 @@ async function getPageContent(pageId: string): Promise<string> {
 }
 
 export async function fetchBulletins() {
-  const response = await (notion as any).dataSources.query({
-    data_source_id: BULLETINS_DB,
+  const response = await (notion as any).databases.query({
+    database_id: BULLETINS_DB,
     filter: { property: "공개", checkbox: { equals: true } },
     sorts: [{ property: "날짜", direction: "descending" }],
   });
@@ -53,13 +49,15 @@ export async function fetchBulletins() {
       id: page.id,
       date: dateValue(props["날짜"]),
       title: titleText(props["제목"]),
-      worship: {
-        hymn1: richText(props["찬송1"]),
-        scripture: richText(props["성경봉독"]),
-        sermon: richText(props["설교제목"]),
-        sermonBy: richText(props["설교자"]),
-        hymn2: richText(props["찬송2"]),
+      sermon: richText(props["설교제목"]),
+      preacher: richText(props["설교자"]),
+      readings: {
+        psalm: richText(props["시편"]),
+        oldTestament: richText(props["구약"]),
+        epistle: richText(props["서신"]),
+        gospel: richText(props["복음"]),
       },
+      hymns: richText(props["찬송"]),
       announcements: richText(props["교회소식"]).split("\n").filter(Boolean),
       prayerRequests: richText(props["기도제목"]).split("\n").filter(Boolean),
     };
@@ -67,8 +65,8 @@ export async function fetchBulletins() {
 }
 
 export async function fetchReflections() {
-  const response = await (notion as any).dataSources.query({
-    data_source_id: REFLECTIONS_DB,
+  const response = await (notion as any).databases.query({
+    database_id: REFLECTIONS_DB,
     filter: { property: "공개", checkbox: { equals: true } },
     sorts: [{ property: "날짜", direction: "descending" }],
   });
@@ -80,10 +78,7 @@ export async function fetchReflections() {
       return {
         id: page.id,
         title: titleText(props["제목"]),
-        author: richText(props["작성자"]),
         date: dateValue(props["날짜"]),
-        category: selectValue(props["분류"]),
-        excerpt: richText(props["요약"]),
         content,
       };
     })

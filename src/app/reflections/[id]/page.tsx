@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getReflections } from "@/lib/data";
@@ -28,13 +27,8 @@ export default async function ReflectionDetailPage({
         &larr; 목록으로
       </Link>
 
-      <div className="flex items-center gap-3 mb-4">
-        <Badge variant="secondary" className="text-xs font-normal">{post.category}</Badge>
-        <span className="text-xs text-muted-foreground">{post.date}</span>
-      </div>
-
-      <h1 className="font-serif text-3xl font-light mb-2">{post.title}</h1>
-      <p className="text-sm text-muted-foreground mb-8">{post.author}</p>
+      <span className="text-xs text-muted-foreground">{post.date}</span>
+      <h1 className="font-serif text-3xl font-light mb-8 mt-2">{post.title}</h1>
 
       <Separator className="mb-8" />
 
