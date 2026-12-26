@@ -6,9 +6,12 @@ import type { ContentBlock } from "@/lib/notion";
 export const metadata = { title: "주보 | 나목교회" };
 
 function BlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
+  let listCounter = 0;
   return (
     <div className="space-y-1">
       {blocks.map((block, i) => {
+        if (block.type !== "numbered_list_item") listCounter = 0;
+
         switch (block.type) {
           case "heading_2":
             return (
@@ -22,12 +25,15 @@ function BlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
                 {block.text}
               </h4>
             );
-          case "numbered_list_item":
+          case "numbered_list_item": {
+            listCounter++;
             return (
-              <p key={i} className="text-sm text-muted-foreground leading-relaxed pl-1">
+              <p key={i} className="text-sm text-muted-foreground leading-relaxed pl-6 relative">
+                <span className="absolute left-0 text-muted-foreground/70">{listCounter}.</span>
                 {block.text}
               </p>
             );
+          }
           case "bulleted_list_item":
             return (
               <p key={i} className="text-sm text-muted-foreground leading-relaxed pl-4 relative before:content-['·'] before:absolute before:left-0">
