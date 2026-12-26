@@ -67,11 +67,26 @@ export function BulletinFooterSection({ footer }: { footer?: BulletinFooter }) {
   if (!footer || (footer.items.length === 0 && !footer.offering)) return null;
   return (
     <div className="mt-8 pt-4 border-t border-border/30 space-y-1">
-      {footer.items.map((item, i) => (
-        <p key={i} className="text-xs text-muted-foreground/60 leading-relaxed">
-          * {item}
-        </p>
-      ))}
+      {footer.items.map((item, i) => {
+        const instaMatch = item.match(/@([\w.]+)/);
+        if (instaMatch) {
+          const handle = instaMatch[1];
+          const before = item.slice(0, instaMatch.index);
+          const after = item.slice(instaMatch.index! + instaMatch[0].length);
+          return (
+            <p key={i} className="text-xs text-muted-foreground/60 leading-relaxed">
+              * {before}
+              <a href={`https://instagram.com/${handle}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground transition-colors">@{handle}</a>
+              {after}
+            </p>
+          );
+        }
+        return (
+          <p key={i} className="text-xs text-muted-foreground/60 leading-relaxed">
+            * {item}
+          </p>
+        );
+      })}
       {footer.offering && (
         <p className="text-xs text-muted-foreground/60 leading-relaxed pt-2">
           # {footer.offering}
