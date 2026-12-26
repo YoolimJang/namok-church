@@ -35,7 +35,12 @@ export default async function Home() {
           </h1>
           {site.namokMeaning && (
             <p className="mt-5 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-              {site.namokMeaning}
+              {site.namokMeaning.split("\n").map((line: string, i: number) => (
+                <span key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
             </p>
           )}
           <div className="mt-10 flex gap-3 justify-center">
