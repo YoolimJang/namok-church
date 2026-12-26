@@ -11,7 +11,11 @@ export function WorshipLine({ parts }: { parts: TextPart[] }) {
 
   const boldParts = parts.filter((p) => p.bold);
   const plainParts = parts.filter((p) => !p.bold);
-  const plainText = plainParts.map((p) => p.text).join("").trim();
+  const fullText = parts.map((p) => p.text).join("").trim();
+  // When no bold parts, use full text for splitting; otherwise use plain text
+  const plainText = boldParts.length > 0
+    ? plainParts.map((p) => p.text).join("").trim()
+    : fullText;
   const label = boldParts.map((p) => p.text).join("").trim();
 
   // Known standalone roles (when plain text is ONLY the role, no content)
@@ -99,7 +103,8 @@ export function BlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
             );
           case "paragraph": {
             const hasBold = block.parts.some((p) => p.bold);
-            if (hasBold) {
+            const hasDoubleSpace = block.text.includes("  ");
+            if (hasBold || hasDoubleSpace) {
               return <WorshipLine key={i} parts={block.parts} />;
             }
             return (

@@ -54,11 +54,11 @@ async function getPageBlocks(pageId: string): Promise<ContentBlock[]> {
   const data = await notionGet(
     `https://api.notion.com/v1/blocks/${pageId}/children?page_size=100`
   );
-  const result: ContentBlock[] = [];
+  const rawBlocks: { type: string; text: string; parts: TextPart[] }[] = [];
   for (const block of data.results ?? []) {
     const type = block.type as string;
     if (type === "divider") {
-      result.push({ type: "divider", text: "", parts: [] });
+      rawBlocks.push({ type: "divider", text: "", parts: [] });
     } else {
       const richText = block[type]?.rich_text ?? [];
       const text = richText.map((t: any) => t.plain_text).join("");
@@ -66,12 +66,29 @@ async function getPageBlocks(pageId: string): Promise<ContentBlock[]> {
       if (
         ["heading_2", "heading_3", "paragraph", "numbered_list_item", "bulleted_list_item"].includes(type)
       ) {
-        result.push({ type: type as ContentBlock["type"], text, parts });
+        rawBlocks.push({ type, text, parts });
       } else if (text) {
-        result.push({ type: "other", text, parts });
+        rawBlocks.push({ type: "other", text, parts });
       }
     }
   }
+
+  // Strip trailing footer region: walk backwards from the end and remove
+  // any blocks that are dividers or paragraphs starting with * or #
+  // These recurring items are handled by BulletinFooterSection from site.json
+  let cutIdx = rawBlocks.length;
+  for (let i = rawBlocks.length - 1; i >= 0; i--) {
+    const b = rawBlocks[i];
+    const trimmed = b.text.trim();
+    if (b.type === "divider" || trimmed.startsWith("*") || trimmed.startsWith("#")) {
+      cutIdx = i;
+    } else {
+      break;
+    }
+  }
+  const result: ContentBlock[] = rawBlocks
+    .slice(0, cutIdx)
+    .map((b) => ({ type: b.type as ContentBlock["type"], text: b.text, parts: b.parts }));
   return result;
 }
 
