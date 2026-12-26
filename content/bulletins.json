@@ -4,23 +4,23 @@
       "id": "2026-12-20",
       "date": "2026-12-20",
       "title": "대림절 넷째 주일",
-      "sermon": "나사렛 동네로 보내시어",
-      "preacher": "김형욱",
-      "readings": {
-        "psalm": "시편 89:1~4, 19~26",
-        "oldTestament": "사무엘하 7:1-11, 16",
-        "epistle": "로마서 16:25~27",
-        "gospel": "누가복음 1:26~38"
-      },
-      "hymns": "629장, 105장, 206장, 233장, 317장, 336장",
-      "announcements": [
-        "1. 대림절 넷째 주일입니다. 주님의 오심을 기다리는 마지막 주일입니다.",
-        "2. 지난 주 첫 교우회의를 잘 마쳤습니다.",
-        "3. 나목교회의 연회 서류 처리가 모두 완료되었습니다.",
-        "4. 성탄 예배는 12월 25일 오전 11시, 송구영신 예배 모임은 12월 31일 저녁 7시에 모입니다.",
-        "5. 나목교회 교우 단톡방을 개설했습니다."
-      ],
-      "prayerRequests": []
+      "blocks": [
+        { "type": "heading_2", "text": "말씀" },
+        { "type": "paragraph", "text": "나사렛 동네로 보내시어 — 김형욱" },
+        { "type": "heading_2", "text": "성서일과" },
+        { "type": "paragraph", "text": "시편 89:1~4, 19~26" },
+        { "type": "paragraph", "text": "구약 사무엘하 7:1-11, 16" },
+        { "type": "paragraph", "text": "서신 로마서 16:25~27" },
+        { "type": "paragraph", "text": "복음 누가복음 1:26~38" },
+        { "type": "heading_2", "text": "찬송" },
+        { "type": "paragraph", "text": "629장, 105장, 206장, 233장, 317장, 336장" },
+        { "type": "heading_2", "text": "교회 소식" },
+        { "type": "numbered_list_item", "text": "1. 대림절 넷째 주일입니다. 주님의 오심을 기다리는 마지막 주일입니다." },
+        { "type": "numbered_list_item", "text": "2. 지난 주 첫 교우회의를 잘 마쳤습니다." },
+        { "type": "numbered_list_item", "text": "3. 나목교회의 연회 서류 처리가 모두 완료되었습니다." },
+        { "type": "numbered_list_item", "text": "4. 성탄 예배는 12월 25일 오전 11시, 송구영신 예배 모임은 12월 31일 저녁 7시에 모입니다." },
+        { "type": "numbered_list_item", "text": "5. 나목교회 교우 단톡방을 개설했습니다." }
+      ]
     }
   ]
 }

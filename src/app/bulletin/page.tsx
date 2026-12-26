@@ -1,26 +1,66 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getBulletins } from "@/lib/data";
+import type { ContentBlock } from "@/lib/notion";
 
 export const metadata = { title: "주보 | 나목교회" };
+
+function BlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
+  return (
+    <div className="space-y-1">
+      {blocks.map((block, i) => {
+        switch (block.type) {
+          case "heading_2":
+            return (
+              <h3 key={i} className="font-medium text-sm pt-5 pb-2 first:pt-0">
+                {block.text}
+              </h3>
+            );
+          case "heading_3":
+            return (
+              <h4 key={i} className="font-medium text-sm text-muted-foreground pt-3 pb-1">
+                {block.text}
+              </h4>
+            );
+          case "numbered_list_item":
+            return (
+              <p key={i} className="text-sm text-muted-foreground leading-relaxed pl-1">
+                {block.text}
+              </p>
+            );
+          case "bulleted_list_item":
+            return (
+              <p key={i} className="text-sm text-muted-foreground leading-relaxed pl-4 relative before:content-['·'] before:absolute before:left-0">
+                {block.text}
+              </p>
+            );
+          case "divider":
+            return <Separator key={i} className="my-4" />;
+          default:
+            if (!block.text) return null;
+            return (
+              <p key={i} className="text-sm text-muted-foreground leading-relaxed">
+                {block.text}
+              </p>
+            );
+        }
+      })}
+    </div>
+  );
+}
 
 type Bulletin = {
   id: string;
   date: string;
   title: string;
-  sermon: string;
-  preacher: string;
-  readings: { psalm: string; oldTestament: string; epistle: string; gospel: string };
-  hymns: string;
-  announcements: string[];
-  prayerRequests: string[];
+  blocks: ContentBlock[];
 };
 
 export default async function BulletinPage() {
   const { bulletins } = await getBulletins();
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-16">
+    <div className="max-w-2xl mx-auto px-6 py-16">
       <h1 className="font-serif text-3xl font-light tracking-wide mb-10">주보</h1>
 
       <div className="space-y-10">
@@ -34,73 +74,8 @@ export default async function BulletinPage() {
 
             <Separator />
 
-            <CardContent className="pt-6 space-y-6">
-              {/* 말씀 */}
-              <div>
-                <h3 className="font-medium text-sm mb-4">말씀</h3>
-                <div className="flex justify-between items-center py-2 border-b border-dashed border-border/50">
-                  <span className="text-sm text-muted-foreground">설교</span>
-                  <span className="text-sm text-right">{bulletin.sermon} — {bulletin.preacher}</span>
-                </div>
-              </div>
-
-              {/* 성서일과 */}
-              <div>
-                <h3 className="font-medium text-sm mb-4">성서일과</h3>
-                <div className="space-y-0">
-                  {[
-                    ["시편", bulletin.readings.psalm],
-                    ["구약", bulletin.readings.oldTestament],
-                    ["서신", bulletin.readings.epistle],
-                    ["복음", bulletin.readings.gospel],
-                  ]
-                    .filter(([, v]) => v)
-                    .map(([label, value]) => (
-                      <div key={label} className="flex justify-between items-center py-2 border-b border-dashed border-border/50">
-                        <span className="text-sm text-muted-foreground">{label}</span>
-                        <span className="text-sm text-right">{value}</span>
-                      </div>
-                    ))}
-                </div>
-              </div>
-
-              {/* 찬송 */}
-              {bulletin.hymns && (
-                <div>
-                  <h3 className="font-medium text-sm mb-2">찬송</h3>
-                  <p className="text-sm text-muted-foreground">{bulletin.hymns}</p>
-                </div>
-              )}
-
-              <Separator />
-
-              {/* 교회 소식 */}
-              {bulletin.announcements.length > 0 && (
-                <div>
-                  <h3 className="font-medium text-sm mb-4">교회 소식</h3>
-                  <ul className="space-y-2">
-                    {bulletin.announcements.map((a: string, i: number) => (
-                      <li key={i} className="text-sm text-muted-foreground leading-relaxed">
-                        {a}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* 기도제목 */}
-              {bulletin.prayerRequests.length > 0 && (
-                <div>
-                  <h3 className="font-medium text-sm mb-4">기도제목</h3>
-                  <ul className="space-y-2">
-                    {bulletin.prayerRequests.map((p: string, i: number) => (
-                      <li key={i} className="text-sm text-muted-foreground leading-relaxed">
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+            <CardContent className="pt-6">
+              <BlockRenderer blocks={bulletin.blocks} />
             </CardContent>
           </Card>
         ))}

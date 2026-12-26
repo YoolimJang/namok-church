@@ -7,11 +7,6 @@ const REFLECTIONS_DB = process.env.NOTION_REFLECTIONS_DB_ID!;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-function richText(prop: any): string {
-  if (!prop?.rich_text) return "";
-  return prop.rich_text.map((t: any) => t.plain_text).join("");
-}
-
 function titleText(prop: any): string {
   if (!prop?.title) return "";
   return prop.title.map((t: any) => t.plain_text).join("");
@@ -21,19 +16,39 @@ function dateValue(prop: any): string {
   return prop?.date?.start ?? "";
 }
 
-async function getPageContent(pageId: string): Promise<string> {
+function blockText(block: any): string {
+  const data = block[block.type];
+  if (!data?.rich_text) return "";
+  return data.rich_text.map((t: any) => t.plain_text).join("");
+}
+
+export type ContentBlock = {
+  type: "heading_2" | "heading_3" | "paragraph" | "numbered_list_item" | "bulleted_list_item" | "divider" | "other";
+  text: string;
+};
+
+async function getPageBlocks(pageId: string): Promise<ContentBlock[]> {
   const blocks = await notion.blocks.children.list({ block_id: pageId, page_size: 100 });
-  const lines: string[] = [];
+  const result: ContentBlock[] = [];
   for (const block of blocks.results) {
-    if ("type" in block) {
-      const b = block as any;
-      const data = b[b.type];
-      if (data?.rich_text) {
-        lines.push(data.rich_text.map((t: any) => t.plain_text).join(""));
-      }
+    if (!("type" in block)) continue;
+    const b = block as any;
+    const type = b.type as string;
+    if (type === "divider") {
+      result.push({ type: "divider", text: "" });
+    } else if (["heading_2", "heading_3", "paragraph", "numbered_list_item", "bulleted_list_item"].includes(type)) {
+      result.push({ type: type as ContentBlock["type"], text: blockText(b) });
+    } else {
+      const text = blockText(b);
+      if (text) result.push({ type: "other", text });
     }
   }
-  return lines.join("\n");
+  return result;
+}
+
+async function getPageContentText(pageId: string): Promise<string> {
+  const blocks = await getPageBlocks(pageId);
+  return blocks.map((b) => b.text).filter(Boolean).join("\n");
 }
 
 export async function fetchBulletins() {
@@ -43,25 +58,18 @@ export async function fetchBulletins() {
     sorts: [{ property: "날짜", direction: "descending" }],
   });
 
-  return response.results.map((page: any) => {
-    const props = page.properties;
-    return {
-      id: page.id,
-      date: dateValue(props["날짜"]),
-      title: titleText(props["제목"]),
-      sermon: richText(props["설교제목"]),
-      preacher: richText(props["설교자"]),
-      readings: {
-        psalm: richText(props["시편"]),
-        oldTestament: richText(props["구약"]),
-        epistle: richText(props["서신"]),
-        gospel: richText(props["복음"]),
-      },
-      hymns: richText(props["찬송"]),
-      announcements: richText(props["교회소식"]).split("\n").filter(Boolean),
-      prayerRequests: richText(props["기도제목"]).split("\n").filter(Boolean),
-    };
-  });
+  return Promise.all(
+    response.results.map(async (page: any) => {
+      const props = page.properties;
+      const blocks = await getPageBlocks(page.id);
+      return {
+        id: page.id,
+        date: dateValue(props["날짜"]),
+        title: titleText(props["제목"]),
+        blocks,
+      };
+    })
+  );
 }
 
 export async function fetchReflections() {
@@ -74,7 +82,7 @@ export async function fetchReflections() {
   return Promise.all(
     response.results.map(async (page: any) => {
       const props = page.properties;
-      const content = await getPageContent(page.id);
+      const content = await getPageContentText(page.id);
       return {
         id: page.id,
         title: titleText(props["제목"]),
