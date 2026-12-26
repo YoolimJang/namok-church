@@ -1,7 +1,7 @@
 export default function Logo({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 400 200"
+      viewBox="0 0 440 200"
       className={className}
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -24,7 +24,7 @@ export default function Logo({ className = "" }: { className?: string }) {
         <ellipse cx="52" cy="85" rx="4" ry="7" fill="#b0a898" stroke="none" transform="rotate(-20 52 85)" />
       </g>
       {/* Text */}
-      <text x="155" y="115" fontFamily="'Noto Serif KR', serif" fontSize="48" fontWeight="400" fill="#4a4a4a">
+      <text x="155" y="120" fontFamily="'Noto Serif KR', serif" fontSize="58" fontWeight="400" fill="#4a4a4a">
         나목교회
       </text>
     </svg>

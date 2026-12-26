@@ -26,7 +26,7 @@ export default function Navigation() {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b">
       <nav className="max-w-5xl mx-auto px-6 flex items-center justify-between h-16">
         <Link href="/" className="shrink-0">
-          <Logo className="h-10 w-auto" />
+          <Logo className="h-12 w-auto" />
         </Link>
 
         {/* Desktop */}

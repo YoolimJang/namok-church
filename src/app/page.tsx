@@ -57,12 +57,13 @@ export default async function Home() {
           <h2 className="font-serif text-2xl font-light text-center mb-12 tracking-wide">
             예배 안내
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {site.gatherings.slice(0, 3).map((g: { name: string; time: string; description: string }, i: number) => (
+          <div className={`grid gap-4 ${site.gatherings.length === 1 ? "max-w-md mx-auto" : site.gatherings.length === 2 ? "grid-cols-1 md:grid-cols-2 max-w-2xl mx-auto" : "grid-cols-1 md:grid-cols-3"}`}>
+            {site.gatherings.slice(0, 3).map((g: { name: string; time: string; description: string; location?: string }, i: number) => (
               <Card key={i} className="text-center">
                 <CardContent className="pt-8 pb-8">
                   <h3 className="font-serif text-lg mb-2">{g.name}</h3>
-                  <p className="text-sm font-medium mb-2">{g.time}</p>
+                  <p className="text-sm font-medium mb-1">{g.time}</p>
+                  {g.location && <p className="text-xs text-muted-foreground mb-2">{g.location}</p>}
                   <p className="text-sm text-muted-foreground">{g.description}</p>
                 </CardContent>
               </Card>
@@ -105,16 +106,17 @@ export default async function Home() {
       {/* Latest Bulletin */}
       {latestBulletin && (
         <section className="py-20 px-6">
-          <div className="max-w-5xl mx-auto text-center">
-            <h2 className="font-serif text-2xl font-light tracking-wide mb-4">
-              이번 주 주보
-            </h2>
-            <p className="text-muted-foreground mb-8 text-sm">
-              {latestBulletin.date} | {latestBulletin.title}
-            </p>
-            <Link href="/bulletin" className={buttonVariants({ variant: "outline", size: "lg" })}>
-              주보 보기
-            </Link>
+          <div className="max-w-md mx-auto">
+            <Card className="text-center">
+              <CardContent className="pt-8 pb-8">
+                <p className="text-xs text-muted-foreground mb-1">{latestBulletin.date}</p>
+                <h2 className="font-serif text-xl mb-1">{latestBulletin.title}</h2>
+                <p className="text-sm text-muted-foreground mb-6">나목교회 주일예배</p>
+                <Link href="/bulletin" className={buttonVariants({ size: "lg" }) + " w-full"}>
+                  주보 보기
+                </Link>
+              </CardContent>
+            </Card>
           </div>
         </section>
       )}
