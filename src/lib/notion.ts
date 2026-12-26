@@ -34,10 +34,21 @@ function dateValue(props: any): string {
   return props?.["날짜"]?.date?.start ?? "";
 }
 
+export type TextPart = { text: string; bold: boolean };
+
 export type ContentBlock = {
   type: "heading_2" | "heading_3" | "paragraph" | "numbered_list_item" | "bulleted_list_item" | "divider" | "other";
   text: string;
+  parts: TextPart[];
 };
+
+function extractParts(richText: any[]): TextPart[] {
+  if (!richText) return [];
+  return richText.map((t: any) => ({
+    text: t.plain_text,
+    bold: !!t.annotations?.bold,
+  }));
+}
 
 async function getPageBlocks(pageId: string): Promise<ContentBlock[]> {
   const data = await notionGet(
@@ -47,18 +58,17 @@ async function getPageBlocks(pageId: string): Promise<ContentBlock[]> {
   for (const block of data.results ?? []) {
     const type = block.type as string;
     if (type === "divider") {
-      result.push({ type: "divider", text: "" });
+      result.push({ type: "divider", text: "", parts: [] });
     } else {
-      const richText = block[type]?.rich_text;
-      const text = richText
-        ? richText.map((t: any) => t.plain_text).join("")
-        : "";
+      const richText = block[type]?.rich_text ?? [];
+      const text = richText.map((t: any) => t.plain_text).join("");
+      const parts = extractParts(richText);
       if (
         ["heading_2", "heading_3", "paragraph", "numbered_list_item", "bulleted_list_item"].includes(type)
       ) {
-        result.push({ type: type as ContentBlock["type"], text });
+        result.push({ type: type as ContentBlock["type"], text, parts });
       } else if (text) {
-        result.push({ type: "other", text });
+        result.push({ type: "other", text, parts });
       }
     }
   }

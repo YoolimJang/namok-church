@@ -5,21 +5,18 @@
       "date": "2026-12-20",
       "title": "대림절 넷째 주일",
       "blocks": [
-        { "type": "heading_2", "text": "말씀" },
-        { "type": "paragraph", "text": "나사렛 동네로 보내시어 — 김형욱" },
-        { "type": "heading_2", "text": "성서일과" },
-        { "type": "paragraph", "text": "시편 89:1~4, 19~26" },
-        { "type": "paragraph", "text": "구약 사무엘하 7:1-11, 16" },
-        { "type": "paragraph", "text": "서신 로마서 16:25~27" },
-        { "type": "paragraph", "text": "복음 누가복음 1:26~38" },
-        { "type": "heading_2", "text": "찬송" },
-        { "type": "paragraph", "text": "629장, 105장, 206장, 233장, 317장, 336장" },
-        { "type": "heading_2", "text": "교회 소식" },
-        { "type": "numbered_list_item", "text": "1. 대림절 넷째 주일입니다. 주님의 오심을 기다리는 마지막 주일입니다." },
-        { "type": "numbered_list_item", "text": "2. 지난 주 첫 교우회의를 잘 마쳤습니다." },
-        { "type": "numbered_list_item", "text": "3. 나목교회의 연회 서류 처리가 모두 완료되었습니다." },
-        { "type": "numbered_list_item", "text": "4. 성탄 예배는 12월 25일 오전 11시, 송구영신 예배 모임은 12월 31일 저녁 7시에 모입니다." },
-        { "type": "numbered_list_item", "text": "5. 나목교회 교우 단톡방을 개설했습니다." }
+        { "type": "heading_2", "text": "예배로 나아감 The Gathering", "parts": [] },
+        { "type": "paragraph", "text": "입례 찬송  찬송가 629장 거룩 거룩 거룩  다 같이", "parts": [{"text": "입례 찬송", "bold": true}, {"text": "  찬송가 629장 거룩 거룩 거룩  다 같이", "bold": false}] },
+        { "type": "paragraph", "text": "예배의 부름  인도자", "parts": [{"text": "예배의 부름", "bold": true}, {"text": "  인도자", "bold": false}] },
+        { "type": "paragraph", "text": "찬송  찬송가 105장 오랫동안 기다리던  다 같이", "parts": [{"text": "찬송", "bold": true}, {"text": "  찬송가 105장 오랫동안 기다리던  다 같이", "bold": false}] },
+        { "type": "divider", "text": "", "parts": [] },
+        { "type": "heading_2", "text": "말씀 전례 Liturgy of Word", "parts": [] },
+        { "type": "paragraph", "text": "구약  사무엘하 7:1-11, 16 — 신동진", "parts": [{"text": "구약", "bold": true}, {"text": "  사무엘하 7:1-11, 16 — 신동진", "bold": false}] },
+        { "type": "paragraph", "text": "말씀  나사렛 동네로 보내시어 — 김형욱", "parts": [{"text": "말씀", "bold": true}, {"text": "  나사렛 동네로 보내시어 — 김형욱", "bold": false}] },
+        { "type": "divider", "text": "", "parts": [] },
+        { "type": "heading_2", "text": "교회 소식", "parts": [] },
+        { "type": "numbered_list_item", "text": "대림절 넷째 주일입니다.", "parts": [] },
+        { "type": "numbered_list_item", "text": "성탄 예배는 12월 25일 오전 11시에 모입니다.", "parts": [] }
       ]
     }
   ]
