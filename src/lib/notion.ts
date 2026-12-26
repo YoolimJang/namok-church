@@ -1,25 +1,37 @@
-import { Client } from "@notionhq/client";
-
-const notion = new Client({ auth: process.env.NOTION_API_KEY });
-
+const API_KEY = process.env.NOTION_API_KEY!;
 const BULLETINS_DB = process.env.NOTION_BULLETINS_DB_ID!;
 const REFLECTIONS_DB = process.env.NOTION_REFLECTIONS_DB_ID!;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-function titleText(prop: any): string {
-  if (!prop?.title) return "";
-  return prop.title.map((t: any) => t.plain_text).join("");
+const headers = {
+  Authorization: `Bearer ${API_KEY}`,
+  "Notion-Version": "2022-06-28",
+  "Content-Type": "application/json",
+};
+
+async function notionPost(url: string, body: any): Promise<any> {
+  const res = await fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  });
+  return res.json();
 }
 
-function dateValue(prop: any): string {
-  return prop?.date?.start ?? "";
+async function notionGet(url: string): Promise<any> {
+  const res = await fetch(url, { headers });
+  return res.json();
 }
 
-function blockText(block: any): string {
-  const data = block[block.type];
-  if (!data?.rich_text) return "";
-  return data.rich_text.map((t: any) => t.plain_text).join("");
+function titleText(props: any): string {
+  const t = props?.["제목"]?.title;
+  if (!t) return "";
+  return t.map((x: any) => x.plain_text).join("");
+}
+
+function dateValue(props: any): string {
+  return props?.["날짜"]?.date?.start ?? "";
 }
 
 export type ContentBlock = {
@@ -28,19 +40,26 @@ export type ContentBlock = {
 };
 
 async function getPageBlocks(pageId: string): Promise<ContentBlock[]> {
-  const blocks = await notion.blocks.children.list({ block_id: pageId, page_size: 100 });
+  const data = await notionGet(
+    `https://api.notion.com/v1/blocks/${pageId}/children?page_size=100`
+  );
   const result: ContentBlock[] = [];
-  for (const block of blocks.results) {
-    if (!("type" in block)) continue;
-    const b = block as any;
-    const type = b.type as string;
+  for (const block of data.results ?? []) {
+    const type = block.type as string;
     if (type === "divider") {
       result.push({ type: "divider", text: "" });
-    } else if (["heading_2", "heading_3", "paragraph", "numbered_list_item", "bulleted_list_item"].includes(type)) {
-      result.push({ type: type as ContentBlock["type"], text: blockText(b) });
     } else {
-      const text = blockText(b);
-      if (text) result.push({ type: "other", text });
+      const richText = block[type]?.rich_text;
+      const text = richText
+        ? richText.map((t: any) => t.plain_text).join("")
+        : "";
+      if (
+        ["heading_2", "heading_3", "paragraph", "numbered_list_item", "bulleted_list_item"].includes(type)
+      ) {
+        result.push({ type: type as ContentBlock["type"], text });
+      } else if (text) {
+        result.push({ type: "other", text });
+      }
     }
   }
   return result;
@@ -52,20 +71,21 @@ async function getPageContentText(pageId: string): Promise<string> {
 }
 
 export async function fetchBulletins() {
-  const response = await (notion as any).databases.query({
-    database_id: BULLETINS_DB,
-    filter: { property: "공개", checkbox: { equals: true } },
-    sorts: [{ property: "날짜", direction: "descending" }],
-  });
+  const data = await notionPost(
+    `https://api.notion.com/v1/databases/${BULLETINS_DB}/query`,
+    {
+      filter: { property: "공개", checkbox: { equals: true } },
+      sorts: [{ property: "날짜", direction: "descending" }],
+    }
+  );
 
   return Promise.all(
-    response.results.map(async (page: any) => {
-      const props = page.properties;
+    (data.results ?? []).map(async (page: any) => {
       const blocks = await getPageBlocks(page.id);
       return {
         id: page.id,
-        date: dateValue(props["날짜"]),
-        title: titleText(props["제목"]),
+        date: dateValue(page.properties),
+        title: titleText(page.properties),
         blocks,
       };
     })
@@ -73,20 +93,21 @@ export async function fetchBulletins() {
 }
 
 export async function fetchReflections() {
-  const response = await (notion as any).databases.query({
-    database_id: REFLECTIONS_DB,
-    filter: { property: "공개", checkbox: { equals: true } },
-    sorts: [{ property: "날짜", direction: "descending" }],
-  });
+  const data = await notionPost(
+    `https://api.notion.com/v1/databases/${REFLECTIONS_DB}/query`,
+    {
+      filter: { property: "공개", checkbox: { equals: true } },
+      sorts: [{ property: "날짜", direction: "descending" }],
+    }
+  );
 
   return Promise.all(
-    response.results.map(async (page: any) => {
-      const props = page.properties;
+    (data.results ?? []).map(async (page: any) => {
       const content = await getPageContentText(page.id);
       return {
         id: page.id,
-        title: titleText(props["제목"]),
-        date: dateValue(props["날짜"]),
+        title: titleText(page.properties),
+        date: dateValue(page.properties),
         content,
       };
     })
@@ -96,5 +117,5 @@ export async function fetchReflections() {
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 export function isNotionConfigured(): boolean {
-  return !!(process.env.NOTION_API_KEY && BULLETINS_DB && REFLECTIONS_DB);
+  return !!(API_KEY && BULLETINS_DB && REFLECTIONS_DB);
 }
