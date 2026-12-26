@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { getSiteData } from "@/lib/data";
 
 export const metadata = { title: "오시는 길 | 나목교회" };
@@ -26,13 +25,11 @@ export default function DirectionsPage() {
       </div>
 
       {/* Info */}
-      <div className="max-w-2xl space-y-8">
+      <div className="max-w-2xl space-y-10">
         <div>
           <h3 className="font-medium text-sm mb-2">주소</h3>
           <p className="text-muted-foreground text-sm">{directions.address}</p>
         </div>
-
-        <Separator />
 
         <div>
           <h3 className="font-medium text-sm mb-3">교통편</h3>
@@ -45,8 +42,6 @@ export default function DirectionsPage() {
             ))}
           </div>
         </div>
-
-        <Separator />
 
         {/* Parking */}
         {directions.parking && (

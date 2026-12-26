@@ -1,4 +1,3 @@
-import { Separator } from "@/components/ui/separator";
 import { getSiteData } from "@/lib/data";
 
 export const metadata = { title: "지향 | 나목교회" };
@@ -19,12 +18,11 @@ export default function AboutPage() {
       )}
 
       {about.values.length > 0 && (
-        <div className="space-y-10">
+        <div className="space-y-16">
           {about.values.map((v: { title: string; description: string }, i: number) => (
             <div key={i}>
               <h3 className="font-serif text-lg mb-3">{v.title}</h3>
               <p className="text-[15px] text-muted-foreground leading-[1.9]">{v.description}</p>
-              {i < about.values.length - 1 && <Separator className="mt-10" />}
             </div>
           ))}
         </div>

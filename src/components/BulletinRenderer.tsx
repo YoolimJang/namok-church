@@ -3,6 +3,7 @@ import type { ContentBlock, TextPart } from "@/lib/notion";
 
 type BulletinFooter = {
   items: string[];
+  offering?: string;
 };
 
 export function WorshipLine({ parts }: { parts: TextPart[] }) {
@@ -59,7 +60,7 @@ export function WorshipLine({ parts }: { parts: TextPart[] }) {
 }
 
 export function BulletinFooterSection({ footer }: { footer?: BulletinFooter }) {
-  if (!footer || footer.items.length === 0) return null;
+  if (!footer || (footer.items.length === 0 && !footer.offering)) return null;
   return (
     <div className="mt-8 pt-4 border-t border-border/30 space-y-1">
       {footer.items.map((item, i) => (
@@ -67,6 +68,11 @@ export function BulletinFooterSection({ footer }: { footer?: BulletinFooter }) {
           * {item}
         </p>
       ))}
+      {footer.offering && (
+        <p className="text-xs text-muted-foreground/60 leading-relaxed pt-2">
+          # {footer.offering}
+        </p>
+      )}
     </div>
   );
 }

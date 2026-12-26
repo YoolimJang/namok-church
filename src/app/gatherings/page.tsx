@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { buttonVariants } from "@/components/ui/button";
 import { getSiteData, getBulletins } from "@/lib/data";
 
@@ -44,8 +43,7 @@ export default async function GatheringsPage() {
 
       {/* 이번 주 주보 */}
       {latestBulletin && (
-        <>
-          <Separator className="my-12" />
+        <div className="mt-12">
           <div>
             <h2 className="font-serif text-lg font-light tracking-wide mb-4">이번 주 주보</h2>
             <Card>
@@ -60,7 +58,7 @@ export default async function GatheringsPage() {
               </CardContent>
             </Card>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

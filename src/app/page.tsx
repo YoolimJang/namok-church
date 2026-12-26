@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { getSiteData, getBulletins, getReflections } from "@/lib/data";
 
 export default async function Home() {
@@ -53,8 +52,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
-      <Separator />
 
       {/* Worship Times */}
       <section className="py-20 px-6">
@@ -110,7 +107,7 @@ export default async function Home() {
 
       {/* Latest Bulletin */}
       {latestBulletin && (
-        <section className="py-20 px-6 border-t border-border">
+        <section className="py-20 px-6">
           <div className="max-w-md mx-auto">
             <Card className="text-center">
               <CardContent className="pt-8 pb-8">
