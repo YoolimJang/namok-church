@@ -2,7 +2,6 @@ import { Separator } from "@/components/ui/separator";
 import type { ContentBlock, TextPart } from "@/lib/notion";
 
 type BulletinFooter = {
-  title: string;
   items: string[];
 };
 
@@ -62,15 +61,13 @@ export function WorshipLine({ parts }: { parts: TextPart[] }) {
 export function BulletinFooterSection({ footer }: { footer?: BulletinFooter }) {
   if (!footer || footer.items.length === 0) return null;
   return (
-    <>
-      <Separator className="my-5" />
-      <h3 className="font-medium text-sm pt-2 pb-3 tracking-wide">{footer.title}</h3>
+    <div className="mt-8 pt-4 border-t border-border/30 space-y-1">
       {footer.items.map((item, i) => (
-        <p key={i} className="text-sm text-muted-foreground leading-relaxed pl-4 relative before:content-['·'] before:absolute before:left-0 py-1">
-          {item}
+        <p key={i} className="text-xs text-muted-foreground/60 leading-relaxed">
+          * {item}
         </p>
       ))}
-    </>
+    </div>
   );
 }
 
@@ -84,7 +81,7 @@ export function BlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
         switch (block.type) {
           case "heading_2":
             return (
-              <h3 key={i} className="font-medium text-sm pt-8 pb-3 first:pt-0 tracking-wide">
+              <h3 key={i} className="font-serif text-sm pt-8 pb-3 first:pt-0 tracking-wide">
                 {block.text}
               </h3>
             );

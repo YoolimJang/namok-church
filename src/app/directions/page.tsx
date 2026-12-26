@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { getSiteData } from "@/lib/data";
@@ -51,11 +52,20 @@ export default function DirectionsPage() {
         {directions.parking && (
           <div>
             <h3 className="font-medium text-sm mb-3">주차 안내</h3>
-            <div className="space-y-2">
+            <div className="space-y-3">
               <p className="text-sm text-muted-foreground">{directions.parking.description}</p>
               {directions.parking.extra && (
                 <p className="text-sm text-muted-foreground">{directions.parking.extra}</p>
               )}
+              <div className="rounded-lg overflow-hidden border">
+                <Image
+                  src="/images/parking.png"
+                  alt="나목교회 주차장 안내"
+                  width={1110}
+                  height={700}
+                  className="w-full h-auto"
+                />
+              </div>
             </div>
           </div>
         )}

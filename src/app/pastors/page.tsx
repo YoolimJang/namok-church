@@ -18,7 +18,7 @@ export default function PastorsPage() {
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-40 h-52 bg-muted rounded-md flex items-center justify-center shrink-0 overflow-hidden">
                   {pastor.image ? (
-                    <Image src={pastor.image} alt={pastor.name} width={160} height={208} className="w-full h-full object-cover object-[center_30%]" />
+                    <Image src={pastor.image} alt={pastor.name} width={160} height={208} className="w-full h-full object-cover object-top" />
                   ) : (
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="text-muted-foreground/50">
                       <circle cx="12" cy="8" r="4" />

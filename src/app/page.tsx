@@ -110,7 +110,7 @@ export default async function Home() {
 
       {/* Latest Bulletin */}
       {latestBulletin && (
-        <section className="py-20 px-6">
+        <section className="py-20 px-6 border-t border-border">
           <div className="max-w-md mx-auto">
             <Card className="text-center">
               <CardContent className="pt-8 pb-8">
